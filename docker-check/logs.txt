@@ -1,0 +1,242 @@
+visualizer-1  | [2026-12-24 23:55:46 +0000] [1] [INFO] Starting gunicorn 27.0.1
+visualizer-1  | [2026-12-24 23:55:46 +0000] [1] [INFO] Listening at: http://0.0.0.0:8000 (1)
+visualizer-1  | [2026-12-24 23:55:46 +0000] [1] [INFO] Using worker: gthread
+visualizer-1  | [2026-12-24 23:55:46 +0000] [6] [INFO] Booting worker with pid: 6
+visualizer-1  | WARNING:visualizer.consumer:Redis does not answer (Connection closed by server.). Next try in 2 seconds.
+visualizer-1  | [2026-12-25 00:00:52 +0000] [1] [INFO] Handling signal: term
+visualizer-1  | [2026-12-25 00:00:52 +0000] [6] [INFO] Worker exiting (pid: 6)
+visualizer-1  | [2026-12-25 00:00:52 +0000] [1] [INFO] Shutting down: Master
+visualizer-1  | [2026-12-25 00:00:54 +0000] [1] [INFO] Starting gunicorn 27.0.1
+visualizer-1  | [2026-12-25 00:00:54 +0000] [1] [INFO] Listening at: http://0.0.0.0:8000 (1)
+visualizer-1  | [2026-12-25 00:00:54 +0000] [1] [INFO] Using worker: gthread
+visualizer-1  | [2026-12-25 00:00:54 +0000] [7] [INFO] Booting worker with pid: 7
+redis-1       | Starting Redis Server
+redis-1       | 1:C 24 Dec 2026 23:55:42.091 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+redis-1       | 1:C 24 Dec 2026 23:55:42.091 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+redis-1       | 1:C 24 Dec 2026 23:55:42.091 * Redis version=8.12.2, bits=64, commit=00000000, modified=1, pid=1, just started
+redis-1       | 1:C 24 Dec 2026 23:55:42.091 * Configuration loaded
+redis-1       | 1:M 24 Dec 2026 23:55:42.091 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+redis-1       | 1:M 24 Dec 2026 23:55:42.102 * monotonic clock: x86 linux, advertised clock rate (2800 ticks/us) unconfirmed by the measured rate (2803 ticks/us), using calibration
+redis-1       | 1:M 24 Dec 2026 23:55:42.133 * monotonic clock: X86 TSC @ 2803 ticks/us
+redis-1       | 1:M 24 Dec 2026 23:55:42.133 * Running mode=standalone, port=6379.
+redis-1       | 1:M 24 Dec 2026 23:55:42.134 * <bf> RedisBloom version 8.12.0 (Git=unknown)
+redis-1       | 1:M 24 Dec 2026 23:55:42.134 * <bf> Registering configuration options: [
+redis-1       | 1:M 24 Dec 2026 23:55:42.134 * <bf> 	{ bf-error-rate       :      0.01 }
+redis-1       | 1:M 24 Dec 2026 23:55:42.134 * <bf> 	{ bf-initial-size     :       100 }
+miner-1       | 2026-12-24 23:55:46,202 WARNING No GITHUB_TOKEN: GitHub allows fewer requests without it.
+miner-1       | 2026-12-24 23:55:54,370 INFO codecrafters-io/build-your-own-x (570929 stars): reading
+miner-1       | 2026-12-24 23:55:59,068 INFO codecrafters-io/build-your-own-x: sent, 0 Python tests and 0 Java tests
+miner-1       | 2026-12-24 23:55:59,068 INFO sindresorhus/awesome (557994 stars): reading
+miner-1       | 2026-12-24 23:56:03,730 INFO sindresorhus/awesome: sent, 0 Python tests and 0 Java tests
+miner-1       | 2026-12-24 23:56:03,731 INFO morluto/rea (509906 stars): reading
+miner-1       | 2026-12-24 23:56:10,306 INFO morluto/rea: sent, 859 Python tests and 0 Java tests
+miner-1       | 2026-12-24 23:56:10,306 INFO public-apis/public-apis (506196 stars): reading
+miner-1       | 2026-12-24 23:56:11,901 INFO public-apis/public-apis: sent, 31 Python tests and 0 Java tests
+miner-1       | 2026-12-24 23:56:11,901 INFO freeCodeCamp/freeCodeCamp (460533 stars): reading
+miner-1       | 2026-12-24 23:56:14,635 INFO freeCodeCamp/freeCodeCamp: sent, 0 Python tests and 0 Java tests
+miner-1       | 2026-12-24 23:56:14,635 INFO EbookFoundation/free-programming-books (404302 stars): reading
+miner-1       | 2026-12-24 23:56:23,794 INFO EbookFoundation/free-programming-books: sent, 0 Python tests and 0 Java tests
+miner-1       | 2026-12-24 23:56:23,794 INFO openclaw/openclaw (396747 stars): reading
+miner-1       | 2026-12-24 23:56:29,055 INFO openclaw/openclaw: sent, 242 Python tests and 0 Java tests
+miner-1       | 2026-12-24 23:56:29,055 INFO donnemartin/system-design-primer (381383 stars): reading
+miner-1       | 2026-12-24 23:56:30,624 INFO donnemartin/system-design-primer: sent, 0 Python tests and 0 Java tests
+miner-1       | 2026-12-24 23:56:30,624 INFO nilbuild/developer-roadmap (374523 stars): reading
+miner-1       | 2026-12-24 23:56:35,734 INFO nilbuild/developer-roadmap: sent, 0 Python tests and 0 Java tests
+miner-1       | 2026-12-24 23:56:35,735 INFO jwasham/coding-interview-university (366109 stars): reading
+miner-1       | 2026-12-24 23:56:40,788 INFO jwasham/coding-interview-university: sent, 0 Python tests and 0 Java tests
+miner-1       | 2026-12-24 23:56:40,789 INFO mattpocock/skills (356921 stars): reading
+miner-1       | 2026-12-24 23:56:42,273 INFO mattpocock/skills: sent, 0 Python tests and 0 Java tests
+miner-1       | 2026-12-24 23:56:42,273 INFO awesome-selfhosted/awesome-selfhosted (349498 stars): reading
+miner-1       | 2026-12-24 23:56:42,920 INFO awesome-selfhosted/awesome-selfhosted: sent, 0 Python tests and 0 Java tests
+miner-1       | 2026-12-24 23:56:42,921 INFO obra/superpowers (343317 stars): reading
+miner-1       | 2026-12-24 23:56:44,468 INFO obra/superpowers: sent, 25 Python tests and 0 Java tests
+miner-1       | 2026-12-24 23:56:44,468 INFO vinta/awesome-python (342211 stars): reading
+redis-1       | 1:M 24 Dec 2026 23:55:42.134 * <bf> 	{ bf-expansion-factor :         2 }
+redis-1       | 1:M 24 Dec 2026 23:55:42.134 * <bf> 	{ cf-bucket-size      :         2 }
+miner-1       | 2026-12-24 23:56:45,647 INFO vinta/awesome-python: sent, 224 Python tests and 0 Java tests
+miner-1       | 2026-12-24 23:56:45,647 INFO affaan-m/ECC (328118 stars): reading
+miner-1       | 2026-12-24 23:56:55,975 INFO affaan-m/ECC: sent, 1022 Python tests and 0 Java tests
+miner-1       | 2026-12-24 23:56:55,975 INFO deepseek-ai/deepseek-harness (299828 stars): reading
+miner-1       | 2026-12-24 23:56:59,801 INFO deepseek-ai/deepseek-harness: sent, 288 Python tests and 0 Java tests
+miner-1       | 2026-12-24 23:56:59,801 INFO practical-tutorials/project-based-learning (292232 stars): reading
+miner-1       | 2026-12-24 23:57:00,904 INFO practical-tutorials/project-based-learning: sent, 0 Python tests and 0 Java tests
+miner-1       | 2026-12-24 23:57:00,905 INFO 996icu/996.ICU (277192 stars): reading
+miner-1       | 2026-12-24 23:57:02,462 INFO 996icu/996.ICU: sent, 0 Python tests and 0 Java tests
+miner-1       | 2026-12-24 23:57:02,462 INFO NousResearch/hermes-agent (275976 stars): reading
+miner-1       | 2026-12-24 23:58:38,942 INFO NousResearch/hermes-agent: sent, 71613 Python tests and 0 Java tests
+miner-1       | 2026-12-24 23:58:38,943 INFO trimstray/the-book-of-secret-knowledge (268593 stars): reading
+miner-1       | 2026-12-24 23:58:43,700 INFO trimstray/the-book-of-secret-knowledge: sent, 0 Python tests and 0 Java tests
+miner-1       | 2026-12-24 23:58:43,700 INFO torvalds/linux (257758 stars): reading
+miner-1       | 2026-12-24 23:58:59,948 INFO torvalds/linux: sent, 633 Python tests and 0 Java tests
+miner-1       | 2026-12-24 23:58:59,948 INFO react/react (251550 stars): reading
+miner-1       | 2026-12-24 23:59:04,831 INFO react/react: sent, 0 Python tests and 0 Java tests
+miner-1       | 2026-12-24 23:59:04,831 INFO multica-ai/andrej-karpathy-skills (243030 stars): reading
+miner-1       | 2026-12-24 23:59:09,474 INFO multica-ai/andrej-karpathy-skills: sent, 0 Python tests and 0 Java tests
+miner-1       | 2026-12-24 23:59:09,474 INFO anomalyco/opencode (236000 stars): reading
+miner-1       | 2026-12-24 23:59:28,002 INFO anomalyco/opencode: sent, 0 Python tests and 0 Java tests
+miner-1       | 2026-12-24 23:59:28,003 INFO TheAlgorithms/Python (226970 stars): reading
+miner-1       | 2026-12-24 23:59:43,496 INFO TheAlgorithms/Python: sent, 300 Python tests and 0 Java tests
+miner-1       | 2026-12-24 23:59:43,497 INFO firecrawl/firecrawl (223750 stars): reading
+miner-1       | 2026-12-24 23:59:57,968 INFO firecrawl/firecrawl: sent, 829 Python tests and 158 Java tests
+miner-1       | 2026-12-24 23:59:57,968 INFO DietrichGebert/ponytail (219296 stars): reading
+miner-1       | 2026-12-25 00:00:07,121 INFO DietrichGebert/ponytail: sent, 0 Python tests and 0 Java tests
+miner-1       | 2026-12-25 00:00:07,122 INFO yt-dlp/yt-dlp (218112 stars): reading
+miner-1       | 2026-12-25 00:00:20,780 WARNING No GITHUB_TOKEN: GitHub allows fewer requests without it.
+redis-1       | 1:M 24 Dec 2026 23:55:42.134 * <bf> 	{ cf-initial-size     :      1024 }
+redis-1       | 1:M 24 Dec 2026 23:55:42.134 * <bf> 	{ cf-max-iterations   :        20 }
+redis-1       | 1:M 24 Dec 2026 23:55:42.134 * <bf> 	{ cf-expansion-factor :         1 }
+redis-1       | 1:M 24 Dec 2026 23:55:42.134 * <bf> 	{ cf-max-expansions   :        32 }
+redis-1       | 1:M 24 Dec 2026 23:55:42.134 * <bf> ]
+redis-1       | 1:M 24 Dec 2026 23:55:42.134 * Module 'bf' loaded from /usr/local/lib/redis/modules//redisbloom.so
+redis-1       | 1:M 24 Dec 2026 23:55:42.137 * <search> search-workers default: 8 (min of MAX_WORKER_THREADS=16 and CPU cores)
+redis-1       | 1:M 24 Dec 2026 23:55:42.137 * <search> Redis version found by RedisSearch : 8.12.2 - oss
+redis-1       | 1:M 24 Dec 2026 23:55:42.137 * <search> RediSearch version 8.12.1 (Git=)
+redis-1       | 1:M 24 Dec 2026 23:55:42.137 * <search> gc: ON, prefix min length: 2, min word length to stem: 4, prefix max expansions: 200, query timeout (ms): 500, timeout policy: return, oom policy: return, cursor read size: 1000, cursor max idle (ms): 300000, max doctable size: 1000000, max number of search results:  1000000, default scorer: BM25STD, 
+redis-1       | 1:M 24 Dec 2026 23:55:42.137 * <search> Initialized thread pools!
+redis-1       | 1:M 24 Dec 2026 23:55:42.137 * <search> Enabled workers threadpool of size 8
+redis-1       | 1:M 24 Dec 2026 23:55:42.138 * <search> Subscribe to config changes
+redis-1       | 1:M 24 Dec 2026 23:55:42.138 * <search> Subscribe to cluster slot migration events
+redis-1       | 1:M 24 Dec 2026 23:55:42.138 * <search> Subscribe to cluster topology change events
+redis-1       | 1:M 24 Dec 2026 23:55:42.138 * <search> Enabled role change notification
+redis-1       | 1:M 24 Dec 2026 23:55:42.138 * <search> Cluster configuration: AUTO partitions, type: 0, coordinator timeout: 0ms
+redis-1       | 1:M 24 Dec 2026 23:55:42.138 * Module 'search' loaded from /usr/local/lib/redis/modules//redisearch.so
+redis-1       | 1:M 24 Dec 2026 23:55:42.138 * <timeseries> RedisTimeSeries version 81200, git_sha=
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <timeseries> Redis version found by RedisTimeSeries : 8.12.2 - oss
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <timeseries> Registering configuration options: [
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <timeseries> 	{ ts-compaction-policy   :              }
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <timeseries> 	{ ts-num-threads         :            3 }
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <timeseries> 	{ ts-libmr-protocol      :     INTERNAL }
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <timeseries> 	{ ts-retention-policy    :            0 }
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <timeseries> 	{ ts-duplicate-policy    :        block }
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <timeseries> 	{ ts-chunk-size-bytes    :         4096 }
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <timeseries> 	{ ts-encoding            :   compressed }
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <timeseries> 	{ ts-ignore-max-time-diff:            0 }
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <timeseries> 	{ ts-topology-events     :         true }
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <timeseries> ]
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <timeseries> Detected redis oss (cluster-enabled=no)
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <timeseries> Subscribe to ASM events
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <timeseries> Subscribe to topology changes events
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <timeseries> Enabled diskless replication
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * Module 'timeseries' loaded from /usr/local/lib/redis/modules//redistimeseries.so
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <ReJSON> Created new data type 'ReJSON-RL'
+miner-1       | 2026-12-25 00:00:28,360 INFO yt-dlp/yt-dlp (218112 stars): reading
+miner-1       | 2026-12-25 00:00:44,678 INFO yt-dlp/yt-dlp: sent, 797 Python tests and 0 Java tests
+miner-1       | 2026-12-25 00:00:44,679 INFO n8n-io/n8n (215419 stars): reading
+miner-1       | 2026-12-25 00:00:59,437 INFO n8n-io/n8n: sent, 279 Python tests and 0 Java tests
+miner-1       | 2026-12-25 00:00:59,437 INFO ossu/computer-science (213984 stars): reading
+miner-1       | 2026-12-25 00:01:05,767 INFO ossu/computer-science: sent, 0 Python tests and 0 Java tests
+miner-1       | 2026-12-25 00:01:05,768 INFO DigitalPlatDev/FreeDomain (212295 stars): reading
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <ReJSON> version: 81200 git sha: unknown branch: unknown
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <ReJSON> Exported RedisJSON_V1 API
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <ReJSON> Exported RedisJSON_V2 API
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <ReJSON> Exported RedisJSON_V3 API
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <ReJSON> Exported RedisJSON_V4 API
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <ReJSON> Exported RedisJSON_V5 API
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <ReJSON> Exported RedisJSON_V6 API
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <ReJSON> Exported RedisJSON_V7 API
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <ReJSON> Exported RedisJSON_V8 API
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <ReJSON> Exported RedisJSON_V9 API
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <ReJSON> Exported RedisJSON_V10 API
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <ReJSON> Enabled diskless replication
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <ReJSON> Initialized shared string cache, thread safe: true.
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * Module 'ReJSON' loaded from /usr/local/lib/redis/modules//rejson.so
+redis-1       | 1:M 24 Dec 2026 23:55:42.139 * <search> Acquired RedisJSON_V10 API
+redis-1       | 1:M 24 Dec 2026 23:55:42.140 * Server initialized
+redis-1       | 1:M 24 Dec 2026 23:55:42.140 * BGSAVE done, 0 keys saved, 0 keys skipped, 89 bytes written.
+redis-1       | 1:M 24 Dec 2026 23:55:42.143 * Creating AOF base file appendonly.aof.1.base.rdb on server start
+redis-1       | 1:M 24 Dec 2026 23:55:42.146 * Creating AOF incr file appendonly.aof.1.incr.aof on server start
+redis-1       | 1:M 24 Dec 2026 23:55:42.146 * Ready to accept connections tcp
+redis-1       | 1:M 24 Dec 2026 23:55:42.146 # WARNING: Redis does not require authentication and is not protected by network restrictions. Redis will accept connections from any IP address on any network interface.
+redis-1       | 1:signal-handler (1798156835) Received SIGTERM scheduling shutdown...
+redis-1       | 1:M 25 Dec 2026 00:00:35.896 * User requested shutdown...
+redis-1       | 1:M 25 Dec 2026 00:00:35.896 * Calling fsync() on the AOF file.
+redis-1       | 1:M 25 Dec 2026 00:00:35.897 * Saving the final RDB snapshot before exiting.
+redis-1       | 1:M 25 Dec 2026 00:00:35.901 * BGSAVE done, 2 keys saved, 0 keys skipped, 254816 bytes written.
+redis-1       | 1:M 25 Dec 2026 00:00:35.906 * DB saved on disk
+redis-1       | 1:M 25 Dec 2026 00:00:35.909 # Redis is now ready to exit, bye bye...
+redis-1       | Starting Redis Server
+redis-1       | 1:C 25 Dec 2026 00:00:36.984 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+redis-1       | 1:C 25 Dec 2026 00:00:36.984 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+redis-1       | 1:C 25 Dec 2026 00:00:36.984 * Redis version=8.12.2, bits=64, commit=00000000, modified=1, pid=1, just started
+redis-1       | 1:C 25 Dec 2026 00:00:36.984 * Configuration loaded
+redis-1       | 1:M 25 Dec 2026 00:00:36.984 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+redis-1       | 1:M 25 Dec 2026 00:00:36.995 * monotonic clock: x86 linux, advertised clock rate (2800 ticks/us) unconfirmed by the measured rate (2803 ticks/us), using calibration
+redis-1       | 1:M 25 Dec 2026 00:00:37.026 * monotonic clock: X86 TSC @ 2803 ticks/us
+redis-1       | 1:M 25 Dec 2026 00:00:37.027 * Running mode=standalone, port=6379.
+redis-1       | 1:M 25 Dec 2026 00:00:37.027 * <bf> RedisBloom version 8.12.0 (Git=unknown)
+redis-1       | 1:M 25 Dec 2026 00:00:37.027 * <bf> Registering configuration options: [
+redis-1       | 1:M 25 Dec 2026 00:00:37.028 * <bf> 	{ bf-error-rate       :      0.01 }
+redis-1       | 1:M 25 Dec 2026 00:00:37.028 * <bf> 	{ bf-initial-size     :       100 }
+redis-1       | 1:M 25 Dec 2026 00:00:37.028 * <bf> 	{ bf-expansion-factor :         2 }
+redis-1       | 1:M 25 Dec 2026 00:00:37.028 * <bf> 	{ cf-bucket-size      :         2 }
+redis-1       | 1:M 25 Dec 2026 00:00:37.028 * <bf> 	{ cf-initial-size     :      1024 }
+redis-1       | 1:M 25 Dec 2026 00:00:37.028 * <bf> 	{ cf-max-iterations   :        20 }
+redis-1       | 1:M 25 Dec 2026 00:00:37.028 * <bf> 	{ cf-expansion-factor :         1 }
+redis-1       | 1:M 25 Dec 2026 00:00:37.028 * <bf> 	{ cf-max-expansions   :        32 }
+redis-1       | 1:M 25 Dec 2026 00:00:37.028 * <bf> ]
+redis-1       | 1:M 25 Dec 2026 00:00:37.028 * Module 'bf' loaded from /usr/local/lib/redis/modules//redisbloom.so
+redis-1       | 1:M 25 Dec 2026 00:00:37.032 * <search> search-workers default: 8 (min of MAX_WORKER_THREADS=16 and CPU cores)
+redis-1       | 1:M 25 Dec 2026 00:00:37.032 * <search> Redis version found by RedisSearch : 8.12.2 - oss
+redis-1       | 1:M 25 Dec 2026 00:00:37.032 * <search> RediSearch version 8.12.1 (Git=)
+redis-1       | 1:M 25 Dec 2026 00:00:37.032 * <search> gc: ON, prefix min length: 2, min word length to stem: 4, prefix max expansions: 200, query timeout (ms): 500, timeout policy: return, oom policy: return, cursor read size: 1000, cursor max idle (ms): 300000, max doctable size: 1000000, max number of search results:  1000000, default scorer: BM25STD, 
+redis-1       | 1:M 25 Dec 2026 00:00:37.032 * <search> Initialized thread pools!
+redis-1       | 1:M 25 Dec 2026 00:00:37.032 * <search> Enabled workers threadpool of size 8
+redis-1       | 1:M 25 Dec 2026 00:00:37.032 * <search> Subscribe to config changes
+redis-1       | 1:M 25 Dec 2026 00:00:37.032 * <search> Subscribe to cluster slot migration events
+redis-1       | 1:M 25 Dec 2026 00:00:37.032 * <search> Subscribe to cluster topology change events
+redis-1       | 1:M 25 Dec 2026 00:00:37.032 * <search> Enabled role change notification
+redis-1       | 1:M 25 Dec 2026 00:00:37.033 * <search> Cluster configuration: AUTO partitions, type: 0, coordinator timeout: 0ms
+redis-1       | 1:M 25 Dec 2026 00:00:37.033 * Module 'search' loaded from /usr/local/lib/redis/modules//redisearch.so
+redis-1       | 1:M 25 Dec 2026 00:00:37.033 * <timeseries> RedisTimeSeries version 81200, git_sha=
+redis-1       | 1:M 25 Dec 2026 00:00:37.034 * <timeseries> Redis version found by RedisTimeSeries : 8.12.2 - oss
+redis-1       | 1:M 25 Dec 2026 00:00:37.034 * <timeseries> Registering configuration options: [
+redis-1       | 1:M 25 Dec 2026 00:00:37.034 * <timeseries> 	{ ts-compaction-policy   :              }
+redis-1       | 1:M 25 Dec 2026 00:00:37.034 * <timeseries> 	{ ts-num-threads         :            3 }
+redis-1       | 1:M 25 Dec 2026 00:00:37.034 * <timeseries> 	{ ts-libmr-protocol      :     INTERNAL }
+redis-1       | 1:M 25 Dec 2026 00:00:37.034 * <timeseries> 	{ ts-retention-policy    :            0 }
+redis-1       | 1:M 25 Dec 2026 00:00:37.034 * <timeseries> 	{ ts-duplicate-policy    :        block }
+redis-1       | 1:M 25 Dec 2026 00:00:37.034 * <timeseries> 	{ ts-chunk-size-bytes    :         4096 }
+redis-1       | 1:M 25 Dec 2026 00:00:37.034 * <timeseries> 	{ ts-encoding            :   compressed }
+redis-1       | 1:M 25 Dec 2026 00:00:37.034 * <timeseries> 	{ ts-ignore-max-time-diff:            0 }
+redis-1       | 1:M 25 Dec 2026 00:00:37.034 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+redis-1       | 1:M 25 Dec 2026 00:00:37.034 * <timeseries> 	{ ts-topology-events     :         true }
+redis-1       | 1:M 25 Dec 2026 00:00:37.034 * <timeseries> ]
+redis-1       | 1:M 25 Dec 2026 00:00:37.034 * <timeseries> Detected redis oss (cluster-enabled=no)
+redis-1       | 1:M 25 Dec 2026 00:00:37.034 * <timeseries> Subscribe to ASM events
+redis-1       | 1:M 25 Dec 2026 00:00:37.034 * <timeseries> Subscribe to topology changes events
+redis-1       | 1:M 25 Dec 2026 00:00:37.034 * <timeseries> Enabled diskless replication
+redis-1       | 1:M 25 Dec 2026 00:00:37.034 * Module 'timeseries' loaded from /usr/local/lib/redis/modules//redistimeseries.so
+redis-1       | 1:M 25 Dec 2026 00:00:37.035 * <ReJSON> Created new data type 'ReJSON-RL'
+redis-1       | 1:M 25 Dec 2026 00:00:37.035 * <ReJSON> version: 81200 git sha: unknown branch: unknown
+redis-1       | 1:M 25 Dec 2026 00:00:37.035 * <ReJSON> Exported RedisJSON_V1 API
+redis-1       | 1:M 25 Dec 2026 00:00:37.035 * <ReJSON> Exported RedisJSON_V2 API
+redis-1       | 1:M 25 Dec 2026 00:00:37.035 * <ReJSON> Exported RedisJSON_V3 API
+redis-1       | 1:M 25 Dec 2026 00:00:37.035 * <ReJSON> Exported RedisJSON_V4 API
+redis-1       | 1:M 25 Dec 2026 00:00:37.035 * <ReJSON> Exported RedisJSON_V5 API
+redis-1       | 1:M 25 Dec 2026 00:00:37.035 * <ReJSON> Exported RedisJSON_V6 API
+redis-1       | 1:M 25 Dec 2026 00:00:37.035 * <ReJSON> Exported RedisJSON_V7 API
+redis-1       | 1:M 25 Dec 2026 00:00:37.035 * <ReJSON> Exported RedisJSON_V8 API
+redis-1       | 1:M 25 Dec 2026 00:00:37.035 * <ReJSON> Exported RedisJSON_V9 API
+redis-1       | 1:M 25 Dec 2026 00:00:37.035 * <ReJSON> Exported RedisJSON_V10 API
+redis-1       | 1:M 25 Dec 2026 00:00:37.035 * <ReJSON> Enabled diskless replication
+redis-1       | 1:M 25 Dec 2026 00:00:37.035 * <ReJSON> Initialized shared string cache, thread safe: true.
+redis-1       | 1:M 25 Dec 2026 00:00:37.035 * Module 'ReJSON' loaded from /usr/local/lib/redis/modules//rejson.so
+redis-1       | 1:M 25 Dec 2026 00:00:37.035 * <search> Acquired RedisJSON_V10 API
+redis-1       | 1:M 25 Dec 2026 00:00:37.036 * Server initialized
+redis-1       | 1:M 25 Dec 2026 00:00:37.036 * <search> LOAD start source=AOF sst=false disk=rebuild-from-keyspace
+redis-1       | 1:M 25 Dec 2026 00:00:37.037 * Reading RDB base file on AOF loading...
+redis-1       | 1:M 25 Dec 2026 00:00:37.037 * Loading RDB produced by version 8.12.2
+redis-1       | 1:M 25 Dec 2026 00:00:37.037 * RDB age 295 seconds
+redis-1       | 1:M 25 Dec 2026 00:00:37.037 * RDB memory usage when created 1.42 Mb
+redis-1       | 1:M 25 Dec 2026 00:00:37.037 * RDB is base AOF
+redis-1       | 1:M 25 Dec 2026 00:00:37.037 * Done loading RDB, keys loaded: 0, keys expired: 0.
+redis-1       | 1:M 25 Dec 2026 00:00:37.037 * <search> Draining workers thread pool with threshold 100
+redis-1       | 1:M 25 Dec 2026 00:00:37.037 * DB loaded from base file appendonly.aof.1.base.rdb: 0.001 seconds
+redis-1       | 1:M 25 Dec 2026 00:00:37.040 * DB loaded from incr file appendonly.aof.1.incr.aof: 0.003 seconds
+redis-1       | 1:M 25 Dec 2026 00:00:37.040 * <search> Waiting for 0 queued jobs on 8 workers before resizing the workers threadpool
+redis-1       | 1:M 25 Dec 2026 00:00:37.040 * <search> LOAD end disk=rebuild-from-keyspace ok=true
+redis-1       | 1:M 25 Dec 2026 00:00:37.040 * DB loaded from append only file: 0.004 seconds
+redis-1       | 1:M 25 Dec 2026 00:00:37.045 * Opening AOF incr file appendonly.aof.1.incr.aof on server start
+redis-1       | 1:M 25 Dec 2026 00:00:37.045 * Ready to accept connections tcp
+redis-1       | 1:M 25 Dec 2026 00:00:37.045 # WARNING: Redis does not require authentication and is not protected by network restrictions. Redis will accept connections from any IP address on any network interface.

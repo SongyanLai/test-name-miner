@@ -1,0 +1,4 @@
+NAME                           IMAGE                        COMMAND                  SERVICE      CREATED         STATUS                    PORTS
+test-name-miner-miner-1        test-name-miner-miner        "python -m miner"        miner        5 minutes ago   Up Less than a second     
+test-name-miner-redis-1        redis:8-alpine               "docker-entrypoint.s…"   redis        5 minutes ago   Up 38 seconds (healthy)   6379/tcp
+test-name-miner-visualizer-1   test-name-miner-visualizer   "gunicorn --bind=0.0…"   visualizer   5 minutes ago   Up 21 seconds             127.0.0.1:8080->8000/tcp

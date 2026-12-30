@@ -1,0 +1,217 @@
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f9f9f9, #0b0b0b);
+  --surface: light-dark(#ffffff, #191919);
+  --line: light-dark(#e7e7e7, #303030);
+  --text: light-dark(#191919, #efefef);
+  --quiet: light-dark(#666666, #9c9c9c);
+  /* This blue and orange are easy to tell apart, also for color-blind people. */
+  --python: light-dark(#257de0, #338ced);
+  --java: light-dark(#f47230, #e76624);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  background: var(--page);
+  color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+h1 {
+  margin: 0;
+  font-size: 26px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+header p {
+  margin: 4px 0 0;
+  color: var(--quiet);
+}
+
+/* The small dot before the status text. */
+#status::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--quiet);
+}
+
+#status.live::before {
+  background: #0aac23;
+}
+
+#status.offline::before {
+  background: #dc3c3d;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+label {
+  color: var(--quiet);
+  font-size: 13px;
+}
+
+input,
+select {
+  display: block;
+  height: 36px;
+  min-width: 150px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+}
+
+input[type="number"] {
+  min-width: 90px;
+  width: 90px;
+}
+
+dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 0 16px;
+}
+
+dl div,
+section {
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+dl div {
+  flex: 1 1 180px;
+}
+
+dt {
+  color: var(--quiet);
+  font-size: 13px;
+}
+
+dd {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
+
+.legend {
+  margin: 4px 0 8px;
+  color: var(--quiet);
+  font-size: 13px;
+}
+
+.key {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.key.java {
+  margin-left: 12px;
+}
+
+.python {
+  background: var(--python);
+}
+
+.java {
+  background: var(--java);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  color: var(--quiet);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+.number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rank,
+.python-count,
+.java-count {
+  color: var(--quiet);
+}
+
+.word {
+  font-weight: 600;
+}
+
+.name {
+  overflow-wrap: anywhere;
+}
+
+/* One bar has two parts, Python and Java, with a small gap between them. */
+.bar {
+  width: 50%;
+}
+
+.bar div {
+  display: flex;
+  gap: 2px;
+}
+
+.bar span {
+  height: 14px;
+}
+
+.bar .java {
+  border-radius: 0 4px 4px 0;
+}

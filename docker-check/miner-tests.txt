@@ -1,0 +1,92 @@
+#0 building with "default" instance using docker driver
+
+#1 [miner-tests internal] load build definition from Dockerfile
+#1 transferring dockerfile: 952B done
+#1 DONE 0.0s
+
+#2 [miner-tests internal] load metadata for docker.io/library/python:3.13-slim
+#2 DONE 0.2s
+
+#3 [miner-tests internal] load .dockerignore
+#3 transferring context: 85B done
+#3 DONE 0.0s
+
+#4 [miner-tests base 1/5] FROM docker.io/library/python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+#4 DONE 0.0s
+
+#5 [miner-tests internal] load build context
+#5 transferring context: 17.12kB done
+#5 DONE 0.0s
+
+#6 [miner-tests base 2/5] RUN apt-get update     && apt-get install --yes --no-install-recommends git     && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [miner-tests base 3/5] WORKDIR /app
+#7 CACHED
+
+#8 [miner-tests base 4/5] COPY requirements.txt .
+#8 CACHED
+
+#9 [miner-tests base 5/5] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [miner-tests tests 1/3] RUN pip install --no-cache-dir pytest==9.2.0 fakeredis==2.42.0
+#10 0.685 Collecting pytest==9.2.0
+#10 0.718   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+#10 0.742 Collecting fakeredis==2.42.0
+#10 0.750   Downloading fakeredis-2.42.0-py3-none-any.whl.metadata (9.3 kB)
+#10 0.764 Collecting iniconfig>=2 (from pytest==9.2.0)
+#10 0.770   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#10 0.783 Collecting packaging>=24 (from pytest==9.2.0)
+#10 0.788   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#10 0.797 Collecting pluggy<2,>=1.6 (from pytest==9.2.0)
+#10 0.802   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#10 0.816 Collecting pygments>=2.15 (from pytest==9.2.0)
+#10 0.821   Downloading pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)
+#10 0.823 Requirement already satisfied: redis>=4.3 in /usr/local/lib/python3.13/site-packages (from fakeredis==2.42.0) (8.2.1)
+#10 0.834 Collecting sortedcontainers>=2 (from fakeredis==2.42.0)
+#10 0.839   Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+#10 0.849 Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+#10 0.888 Downloading fakeredis-2.42.0-py3-none-any.whl (217 kB)
+#10 0.906 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#10 0.911 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#10 0.917 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#10 0.937 Downloading pygments-2.21.1-py3-none-any.whl (1.3 MB)
+#10 1.022    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 14.6 MB/s  0:00:00
+#10 1.030 Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+#10 1.076 Installing collected packages: sortedcontainers, pygments, pluggy, packaging, iniconfig, fakeredis, pytest
+#10 2.253 
+#10 2.255 Successfully installed fakeredis-2.42.0 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.1 pytest-9.2.0 sortedcontainers-2.4.0
+#10 2.255 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#10 2.256 
+#10 2.256 [notice] A new release of pip is available: 26.2.2 -> 26.3.1
+#10 2.256 [notice] To update, run: pip install --upgrade pip
+#10 DONE 2.4s
+
+#11 [miner-tests tests 2/3] COPY miner ./miner
+#11 DONE 0.0s
+
+#12 [miner-tests tests 3/3] COPY tests ./tests
+#12 DONE 0.0s
+
+#13 [miner-tests] exporting to image
+#13 exporting layers
+#13 exporting layers 0.2s done
+#13 writing image sha256:1abe39198e49d22959fe88b3f51de31daaac61bd81d4f54cd27f6b64a1f1874d done
+#13 naming to docker.io/library/test-name-miner-miner-tests 0.0s done
+#13 DONE 0.2s
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /app
+collected 34 items
+
+tests/test_analyzer.py ..                                                [  5%]
+tests/test_github.py ........                                            [ 29%]
+tests/test_main.py ...                                                   [ 38%]
+tests/test_parser.py ....                                                [ 50%]
+tests/test_source.py ...                                                 [ 58%]
+tests/test_store.py ..                                                   [ 64%]
+tests/test_words.py ............                                         [100%]
+
+============================== 34 passed in 3.93s ==============================
+exit 0
