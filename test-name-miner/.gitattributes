@@ -1,3 +1,0 @@
-# Always use Linux line ends, also on Windows, because the files run in Linux containers.
-* text=auto eol=lf
-*.png binary
