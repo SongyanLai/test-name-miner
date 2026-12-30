@@ -1,0 +1,53 @@
+services:
+  # The producer: reads repositories from GitHub.
+  miner:
+    build: ./miner
+    environment:
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # The queue between the two components. It also saves the data on disk.
+  redis:
+    image: redis:8-alpine
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    restart: unless-stopped
+
+  # The consumer: shows the ranking on http://localhost:8080
+  visualizer:
+    build: ./visualizer
+    environment:
+      REDIS_URL: redis://redis:6379
+      TOP_WORDS: ${TOP_WORDS:-20}
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # The unit tests. They only run when we ask for them.
+  miner-tests:
+    build:
+      context: ./miner
+      target: tests
+    profiles: ["tests"]
+
+  visualizer-tests:
+    build:
+      context: ./visualizer
+      target: tests
+    profiles: ["tests"]
+
+volumes:
+  redis-data:
