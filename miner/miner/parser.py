@@ -17,17 +17,25 @@ TEST_ANNOTATIONS = {
 
 
 class Function(NamedTuple):
+    """The name of a function or method, and whether it is a test."""
+
     name: str
     is_test: bool
 
 
 def is_python_test(function: Node) -> bool:
-    """pytest and unittest both use names that start with "test"."""
+    """Tell if a Python function is a test.
+
+    pytest and unittest both look for names that start with "test".
+    """
     return get_name(function).startswith("test")
 
 
 def is_java_test(method: Node) -> bool:
-    """A Java test has a test annotation, or it is written in JUnit 3 style."""
+    """Tell if a Java method is a test.
+
+    A test has a test annotation, or it is written in the old JUnit 3 style.
+    """
     # Modifiers are words like "public" and annotations like "@Test".
     modifiers = [
         modifier
@@ -52,6 +60,7 @@ def is_java_test(method: Node) -> bool:
 
 
 def get_name(node: Node) -> str:
+    """Return the name of a function, a method or an annotation."""
     return node.child_by_field_name("name").text.decode("utf-8", errors="replace")
 
 

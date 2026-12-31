@@ -1,3 +1,5 @@
+"""Tests for splitting names into words."""
+
 import pytest
 
 from miner.words import split_name

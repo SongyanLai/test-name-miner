@@ -1,4 +1,4 @@
-"""The visualizer. A small web server that shows the ranking in real time."""
+"""The visualizer: a small web server that shows the ranking in real time."""
 
 import logging
 import os
@@ -12,8 +12,8 @@ from flask import Flask, Response, render_template, request
 from visualizer.consumer import consume
 from visualizer.ranking import LANGUAGES, Ranking
 
-DEFAULT_TOP = int(os.environ.get("TOP_WORDS", "20"))
-MAX_TOP = 500
+DEFAULT_TOP = int(os.environ.get("TOP_WORDS", "20"))  # words at the start
+MAX_TOP = 500  # more words would only make the page slow
 
 
 def start() -> Flask:
@@ -28,15 +28,20 @@ def start() -> Flask:
 
 
 def create_app(ranking: Ranking) -> Flask:
+    """Build the web server with its three addresses."""
     app = Flask(__name__)
 
     @app.get("/")
     def page() -> str:
+        """The web page. It has no data yet, app.js loads the ranking."""
         return render_template("index.html", top=DEFAULT_TOP, max_top=MAX_TOP)
 
     @app.get("/api/ranking")
     def get_ranking() -> dict:
-        """The ranking as JSON, for example /api/ranking?top=10&language=java"""
+        """The ranking as JSON, for example /api/ranking?top=10&language=java
+
+        A wrong option must not break the page. We use the default value then.
+        """
         top = request.args.get("top", DEFAULT_TOP, type=int)
         language = request.args.get("language")
         hidden = request.args.get("hide", "test").lower().replace(",", " ").split()
@@ -49,7 +54,7 @@ def create_app(ranking: Ranking) -> Flask:
 
     @app.get("/api/changes")
     def get_changes() -> Response:
-        """A connection that stays open. The browser gets a message per change."""
+        """A connection that stays open. It sends one message for each change."""
         return Response(change_messages(ranking), mimetype="text/event-stream")
 
     return app

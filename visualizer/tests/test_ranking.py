@@ -1,3 +1,5 @@
+"""Tests for the word counts, the options and the sleeping threads."""
+
 import threading
 import time
 

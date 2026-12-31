@@ -17,8 +17,9 @@ TIMEOUT = 15 * 60  # seconds for one git command
 # Git says this when it cannot reach GitHub. The repository is not the problem.
 NO_CONNECTION = ("Could not resolve", "Failed to connect")
 
-# The parser needs about 100 times the size of a file as memory. Larger files
-# are generated data, not code that people write.
+# To read a file, the parser needs about 100 times as much memory as the file
+# size. Files that are larger than this are generated data, not code that people
+# write.
 MAX_FILE_SIZE = 5_000_000  # bytes
 
 
@@ -27,6 +28,8 @@ class DownloadError(Exception):
 
 
 class Downloader:
+    """Runs git, with or without the GitHub token."""
+
     def __init__(self, token: str = "") -> None:
         # Nobody can type a password here, so git must never ask for one.
         self._without_token = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
@@ -63,6 +66,7 @@ class Downloader:
 
             for path in sorted(Path(folder).rglob("*")):
                 language = LANGUAGES.get(path.suffix)
+                # Skip links, because they can point to any file on this computer.
                 if language is None or path.is_symlink() or not path.is_file():
                     continue
                 if path.stat().st_size <= MAX_FILE_SIZE:

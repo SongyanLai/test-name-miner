@@ -1,6 +1,7 @@
-"""The miner. It reads repositories from GitHub and sends their words to Redis.
+"""The main program of the miner.
 
-Start it with: python -m miner
+It reads repositories from GitHub, counts the words in the names of their
+functions, and sends the counts to Redis. Start it with: python -m miner
 """
 
 import logging
@@ -19,13 +20,14 @@ from miner.store import Store
 
 log = logging.getLogger("miner")
 
-# How we try to download a repository: (use the token?, seconds to wait if it
-# fails). An organization can refuse our token, even if its repository is
-# public. So the second try works without the token.
+# We try to download a repository three times. Each pair means: (use the token?,
+# seconds to wait after a failure). Some organizations refuse personal tokens,
+# even for public repositories. So the second try works without the token.
 TRIES = ((True, 5), (False, 30), (True, 0))
 
 
 def main() -> None:
+    """Read the settings, create the objects and work until someone stops us."""
     logging.basicConfig(
         level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s"
     )
@@ -40,6 +42,7 @@ def main() -> None:
     downloader = Downloader(token)
     store = Store(redis.from_url(os.environ.get("REDIS_URL", "redis://localhost:6379")))
 
+    # These two errors end the program, and then Docker starts it again.
     try:
         while True:
             mine_all(github, downloader, store)
@@ -48,7 +51,7 @@ def main() -> None:
     except requests.HTTPError as error:
         sys.exit(f"GitHub refused the search: {error}. Please check GITHUB_TOKEN.")
     except redis.RedisError as error:
-        sys.exit(f"Redis does not answer: {error}")  # Docker starts the miner again
+        sys.exit(f"Redis does not answer: {error}")
 
 
 def mine_all(github: GitHub, downloader: Downloader, store: Store) -> None:
@@ -63,9 +66,11 @@ def mine(repository: Repository, downloader: Downloader, store: Store) -> None:
     log.info("%s (%d stars): reading", repository.name, repository.stars)
     counts = download_and_count(repository, downloader)
     if counts is None:
+        # It is not marked as finished, so the miner tries it again after a restart.
         log.error("%s: skipped. A restart will try it again.", repository.name)
         return
 
+    # This event is the only thing that the visualizer gets from the miner.
     store.publish(
         {
             "id": repository.id,
@@ -87,7 +92,8 @@ def download_and_count(repository: Repository, downloader: Downloader) -> dict |
     for use_token, wait in TRIES:
         try:
             return count_words(downloader.files(repository.clone_url, use_token))
-        except Exception as error:  # one bad repository must not stop the miner
+        except Exception as error:
+            # One bad repository must not stop the miner, so we catch every error.
             log.warning("%s: %s", repository.name, error)
             time.sleep(wait)
     return None

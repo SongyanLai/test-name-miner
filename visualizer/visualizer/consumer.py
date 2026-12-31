@@ -10,16 +10,16 @@ from visualizer.ranking import Ranking
 
 log = logging.getLogger(__name__)
 
-STREAM = "repositories"  # the miner writes to the same stream
+STREAM = "repositories"  # the miner writes its events to this stream
 
 
 def consume(client: redis.Redis, ranking: Ranking) -> None:
     """Add every event to the ranking. This function never ends.
 
-    We start with the oldest event. So after a restart we read everything
-    again and get the same ranking. We do not need to save the ranking.
+    It starts with the oldest event. So after a restart it reads everything
+    again and builds the same ranking. We do not need to save the ranking.
     """
-    last_id = "0"
+    last_id = "0"  # smaller than every real id
     while True:
         try:
             # Wait up to 2 seconds for new events. If one arrives, Redis answers
@@ -34,4 +34,4 @@ def consume(client: redis.Redis, ranking: Ranking) -> None:
         for _stream, events in answer:
             for event_id, fields in events:
                 ranking.add(json.loads(fields["event"]))
-                last_id = event_id  # next time, ask only for newer events
+                last_id = event_id  # from now on, ask only for newer events

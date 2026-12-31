@@ -1,3 +1,5 @@
+"""Tests for the download. They use a small local repository, no network."""
+
 import subprocess
 
 import pytest

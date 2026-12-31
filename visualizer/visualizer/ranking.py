@@ -7,14 +7,14 @@ LANGUAGES = ("python", "java")
 
 
 class Ranking:
-    """The words of all repositories so far.
+    """The word counts of all repositories so far.
 
-    One thread adds new data and other threads read it at the same time, so
-    every method takes the lock first.
+    One thread adds new data while other threads read it, so every method takes
+    the lock first. Only one thread can have the lock at the same time.
     """
 
     def __init__(self) -> None:
-        # A Condition is a lock that can also wake up waiting threads.
+        # A Condition is a lock that can also wake up sleeping threads.
         self._changed = threading.Condition()
         self._version = 0  # grows by one with every new repository
         self._repository_ids = set()
@@ -25,7 +25,7 @@ class Ranking:
         self._functions = dict.fromkeys(keys, 0)
 
     def add(self, event: dict) -> None:
-        """Add the counts of one repository and wake up all waiting threads."""
+        """Add the counts of one repository and wake up all sleeping threads."""
         with self._changed:
             # After a network error the miner may send the same event twice.
             if event["id"] in self._repository_ids:
@@ -55,7 +55,7 @@ class Ranking:
             self._changed.notify_all()
 
     def wait_for_change(self, known_version: int, timeout: float) -> int:
-        """Sleep until there is a newer version or the time is over."""
+        """Sleep until there is a newer version, or until the time is over."""
         with self._changed:
             self._changed.wait_for(lambda: self._version != known_version, timeout)
             return self._version

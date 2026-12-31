@@ -1,3 +1,5 @@
+"""Tests for the events in Redis. fakeredis works like Redis, but in memory."""
+
 import json
 
 import fakeredis

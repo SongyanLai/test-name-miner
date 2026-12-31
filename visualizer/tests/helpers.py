@@ -1,4 +1,4 @@
-"""Build events like the ones that the miner sends."""
+"""Help for the tests: build events like the ones that the miner sends."""
 
 
 def make_event(number, python_tests=None, python_others=None, java_tests=None):

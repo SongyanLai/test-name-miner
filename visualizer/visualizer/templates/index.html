@@ -7,13 +7,25 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+  <!-- This file has only the structure of the page. app.js fills in the numbers
+       and the rows, and style.css has the design. -->
   <header>
     <h1>Most popular words in <span id="kind">test</span> names</h1>
-    <p>Python and Java code on GitHub, repositories with the most stars first</p>
     <p id="status" role="status">Connecting</p>
+    <p>Python and Java code on GitHub, repositories with the most stars first</p>
+    <p class="example">
+      <code>testLogin_wrongPassword</code> gives four words:
+      <code>test</code> <code>login</code> <code>wrong</code> <code>password</code>
+    </p>
   </header>
 
-  <!-- The names of these fields are the parameters of /api/ranking. -->
+  <dl>
+    <div><dt>Repositories read</dt><dd id="repositories">0</dd></div>
+    <div><dt>Test functions found</dt><dd id="tests">0</dd></div>
+    <div><dt>All functions found</dt><dd id="functions">0</dd></div>
+  </dl>
+
+  <!-- The options. The field names are the parameters of /api/ranking. -->
   <form id="options">
     <label>Top words
       <input type="number" name="top" value="{{ top }}" min="1" max="{{ max_top }}">
@@ -36,12 +48,6 @@
     </label>
   </form>
 
-  <dl>
-    <div><dt>Repositories read</dt><dd id="repositories">0</dd></div>
-    <div><dt>Test functions found</dt><dd id="tests">0</dd></div>
-    <div><dt>All functions found</dt><dd id="functions">0</dd></div>
-  </dl>
-
   <main>
     <section>
       <h2>Ranking</h2>
@@ -50,7 +56,7 @@
         <span class="key java"></span> Java
       </p>
       <p id="empty">Waiting for the first words from the miner.</p>
-      <table>
+      <table class="ranking">
         <thead>
           <tr>
             <th>#</th><th>Word</th><th></th>
@@ -79,6 +85,7 @@
     </section>
   </main>
 
+  <!-- app.js copies these two templates for every row of the tables. -->
   <template id="word-row">
     <tr>
       <td class="rank"></td>

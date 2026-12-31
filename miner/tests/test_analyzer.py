@@ -1,3 +1,5 @@
+"""Tests for the word counts of one repository."""
+
 import json
 
 from miner.analyzer import count_words

@@ -143,7 +143,7 @@ The word `test` is hidden at the start, because almost every test name has it.
 ## Design decisions
 
 - **Small star ranges.** One GitHub search shows only 1000 results. And if a search
-  matches many million repositories, GitHub stops early and misses even the most
+  matches many millions of repositories, GitHub stops early and misses even the most
   popular ones. So the miner searches one range of stars after the other, from top
   to bottom. If a range is still too big, the miner cuts it into two halves. If too
   many repositories have the same number of stars, it cuts by creation date.

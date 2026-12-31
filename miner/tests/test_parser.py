@@ -1,3 +1,5 @@
+"""Tests for finding functions and for telling which ones are tests."""
+
 import ast
 import sysconfig
 import warnings

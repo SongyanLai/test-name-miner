@@ -46,7 +46,7 @@ The file `miner/__main__.py` is the loop that repeats steps 1 to 7.
 search has two limits:
 
 1. One search shows at most 1000 results.
-2. If a search matches many million repositories, GitHub stops early. The answer
+2. If a search matches many millions of repositories, GitHub stops early. The answer
    then says `"incomplete_results": true`, and most repositories are missing.
 
 So the code searches one small range after the other:

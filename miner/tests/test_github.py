@@ -1,3 +1,5 @@
+"""Tests for the walk through all repositories. A fake GitHub answers."""
+
 import itertools
 import re
 from datetime import datetime, timedelta

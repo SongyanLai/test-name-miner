@@ -1,4 +1,4 @@
-"""Tests for the main loop. Small fake objects replace GitHub, git and Redis."""
+"""Tests for the main loop. Three small classes replace GitHub, git and Redis."""
 
 import pytest
 
@@ -8,6 +8,8 @@ from miner.source import DownloadError
 
 
 class FakeGitHub:
+    """Has only the repositories that the test needs."""
+
     def __init__(self, *names):
         self._names = names
 
@@ -17,6 +19,8 @@ class FakeGitHub:
 
 
 class FakeDownloader:
+    """Gives the same small file for every repository, or an error."""
+
     def __init__(self, broken=()):
         self.broken = broken
         self.calls = []
@@ -29,6 +33,8 @@ class FakeDownloader:
 
 
 class FakeStore:
+    """Remembers the events in a list."""
+
     def __init__(self, finished=()):
         self.finished = set(finished)
         self.events = []
@@ -43,7 +49,7 @@ class FakeStore:
 
 @pytest.fixture(autouse=True)
 def waits(monkeypatch):
-    """Do not really sleep in the tests. Only remember the times."""
+    """Do not really wait in the tests. Only remember the waiting times."""
     times = []
     monkeypatch.setattr(program.time, "sleep", times.append)
     return times

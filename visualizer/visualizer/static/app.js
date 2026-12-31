@@ -1,4 +1,4 @@
-// Show the ranking and refresh it as soon as the server has new data.
+// Show the ranking, and refresh it as soon as the server has new data.
 
 const options = document.querySelector("#options");
 const statusLine = document.querySelector("#status");
@@ -19,6 +19,7 @@ options.addEventListener("submit", (event) => {
 
 let newestRequest = 0;
 
+// Load the ranking for the chosen options and draw it.
 async function refresh() {
   newestRequest += 1;
   const thisRequest = newestRequest;
@@ -31,6 +32,7 @@ async function refresh() {
   }
 }
 
+// Write the numbers and build both tables again.
 function draw(ranking) {
   const testsOnly = options.elements.functions.value === "tests";
   setText(document, "#kind", testsOnly ? "test" : "function");
@@ -65,16 +67,19 @@ function draw(ranking) {
   document.querySelector("#latest").replaceChildren(...repositoryRows);
 }
 
+// Set the length of one part of a bar. The title is shown under the mouse.
 function drawBar(bar, language, count, highest) {
   bar.style.width = `${(100 * count) / highest}%`;
   bar.title = `${language}: ${format(count)}`;
 }
 
+// Show if the connection to the server works.
 function showStatus(className, text) {
   statusLine.className = className;
   statusLine.textContent = text;
 }
 
+// Make a new empty table row from a template in index.html.
 function copyTemplate(selector) {
   const template = document.querySelector(selector);
   return template.content.firstElementChild.cloneNode(true);

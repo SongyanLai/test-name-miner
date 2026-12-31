@@ -1,3 +1,5 @@
+"""Tests for the web server and its options."""
+
 import pytest
 
 from tests.helpers import make_event

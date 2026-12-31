@@ -1,3 +1,5 @@
+"""Tests for reading the events. A fake Redis gives the answers."""
+
 import json
 
 import pytest
@@ -28,6 +30,8 @@ class FakeRedis:
 
 
 class FakeRanking:
+    """Remembers the events in a list."""
+
     def __init__(self):
         self.events = []
 
