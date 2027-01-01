@@ -41,17 +41,7 @@ class GitHub:
             self._session.headers["Authorization"] = f"Bearer {token}"
 
     def repositories(self) -> Iterator[Repository]:
-        """Yield every public repository, from most to fewest stars.
-
-        We cannot ask for all repositories at once. GitHub shows at most 1000
-        results per search. And if a search matches many millions of repositories,
-        GitHub stops early and misses most of them. So we ask for one range of
-        stars after the other: first 100000 and more, then 49999 to 99999,
-        then 24999 to 49998, and so on.
-
-        A repository can come more than once, for example if it loses stars
-        while we read the list. The caller must skip finished repositories.
-        """
+        """Yield every public repository, from most to fewest stars."""
         low, high = 100_000, MOST_STARS
         while high >= 0:
             yield from self._in_range(low, high, GITHUB_START, datetime.now(UTC))
