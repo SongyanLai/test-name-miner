@@ -1,5 +1,5 @@
-"""The main program of the miner.
-
+"""
+The main program of the miner.
 It reads repositories from GitHub, counts the words in the names of their
 functions, and sends the counts to Redis. Start it with: python -m miner
 """
@@ -31,8 +31,7 @@ def main() -> None:
     logging.basicConfig(
         level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s"
     )
-    # "docker compose stop" sends the signal SIGTERM. We can stop at any time,
-    # because the result of an unfinished repository was not sent yet.
+    # "docker compose stop" sends the signal SIGTERM. We can stop at any time
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
 
     token = os.environ.get("GITHUB_TOKEN", "").strip()
